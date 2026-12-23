@@ -1,5 +1,6 @@
 """Render a local HTML report; uses only the Python standard library."""
 import argparse
+import csv
 from pathlib import Path
 from mix import load
 
@@ -31,4 +32,8 @@ if __name__ == '__main__':
     parser.add_argument('csv')
     parser.add_argument('output')
     args = parser.parse_args()
-    Path(args.output).write_text(render(load(args.csv)), encoding='utf-8')
+    try:
+        html = render(load(args.csv))
+        Path(args.output).write_text(html, encoding='utf-8')
+    except (ValueError, csv.Error, OSError) as exc:
+        parser.exit(2, f'{parser.prog}: {exc}\n')
