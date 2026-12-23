@@ -15,6 +15,17 @@ python report.py fixture.csv dashboard.html
 
 Open `dashboard.html` in a browser. The report is generated locally; there is no live feed or hosted dashboard.
 
+## CSV input checks
+
+The importer reads UTF-8 (including files with a byte-order mark). It accepts the four headers below in any order. Column names must be exact and unique, and the file must have at least one data record.
+
+```csv
+interval_start_utc,wind_mwh,solar_mwh,other_mwh
+2026-04-06T00:00:00+00:00,42,0,37
+```
+
+This one-line example is fictional and represents only 1 of 96 intervals. The dashboard keeps the day visible but withholds the total and share. A structural or measurement error stops the command with a message on stderr and leaves any existing report untouched. CSV records are numbered from 1, with the header counted as the first record.
+
 ## Reporting contract
 
 - Inputs are quarter-hour interval starts in UTC, with wind, solar and other generation in **MWh per interval**. MWh can be summed directly; an average MW input would need conversion first.
